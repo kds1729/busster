@@ -2,7 +2,7 @@
 Export the profiles file for the floor unit.
 
     uv run python manage.py export                    # writes ./profiles.jsonl
-    uv run python manage.py export /Volumes/CIRCUITPY # straight onto the Pico
+    uv run python manage.py export /Volumes/CARD      # onto the floor unit's microSD card
     uv run python manage.py export --style full       # U01-1 numbering
     uv run python manage.py export -                  # to stdout
 

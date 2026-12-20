@@ -175,14 +175,15 @@ is read once, and only slots whose name changed are written.
 
 ```bash
 uv run python manage.py export                      # writes ./profiles.jsonl
-uv run python manage.py export /Volumes/CIRCUITPY   # straight onto the floor unit's drive
+uv run python manage.py export /Volumes/CARD        # straight onto the floor unit's microSD card
 uv run python manage.py export --style full         # U01-1 numbering on the display
 uv run python manage.py export -                    # print to the terminal
 ```
 
 The file holds every song in name order with the ready-to-send MIDI bytes for
-each switch, so the floor unit needs no knowledge of the GT-1000. Copy a new one
-over the old one whenever anything changes; the unit reads it at power-up.
+each switch, so the floor unit needs no knowledge of the GT-1000. Whenever
+anything changes, export onto the floor unit's microSD card (replace `CARD` with
+the card's name in Finder), then put the card back; the unit reads it at power-up.
 
 ### Settings
 
@@ -272,8 +273,8 @@ Decisions made during the proof of concept:
 4. **Microcontroller over Raspberry Pi.** Since nothing is edited on the device, a
    microcontroller's instant boot and immunity to power-loss corruption win over
    a Pi's ability to run this Django app directly. The floor unit is an ESP32-S3
-   display board (Sunton ESP32-8048S050C) running CircuitPython; it mounts as a
-   USB drive, so uploading is copying `profiles.jsonl` onto it.
+   display board (Sunton ESP32-8048S050C) running CircuitPython; it reads
+   `profiles.jsonl` from a microSD card, so uploading is exporting onto the card.
 5. **Device independence lives in the file, not the firmware.** This app is
    deliberately tied to the GT-1000, the unit on hand, and that is where the
    device knowledge belongs. The exporter writes the finished MIDI bytes for every

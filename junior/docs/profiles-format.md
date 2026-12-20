@@ -7,12 +7,15 @@ complete configuration for one song: its name and the MIDI to send for each of
 the eight footswitches.
 
 - File name: `profiles.jsonl`
-- Location on the floor unit: the root of its USB drive
+- Location on the floor unit: the root of the microSD card in its card slot
+  (FAT32). Without a card, the unit falls back to `/profiles.jsonl` on the
+  board's own flash.
 - Encoding: UTF-8, Unix line endings
 - Shape: [JSON Lines](https://jsonlines.org/) — one JSON object per line
 
-Refreshing the floor unit means copying a new `profiles.jsonl` over the old one.
-The unit reads the file every time it powers up. Nothing is ever "set in stone":
+Refreshing the floor unit means writing a new `profiles.jsonl` onto the card
+in the laptop, over the old one, and putting the card back in the unit's slot
+on the back panel. The unit reads the file every time it powers up. Nothing is ever "set in stone":
 the file can be regenerated and copied as often as the owner likes, and no
 firmware change is involved.
 
@@ -26,7 +29,7 @@ firmware change is involved.
 2. **One line per song, in display order.** The floor unit shows songs in file
    order and never sorts.
 3. **Line-at-a-time parsing.** The firmware can read and decode one line at a
-   time, so the file size is limited by flash, not by RAM.
+   time, so the file size is limited by storage, not by RAM.
 4. **Text, not binary.** The file is readable and editable by hand and diffs
    cleanly.
 

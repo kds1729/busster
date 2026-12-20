@@ -38,9 +38,9 @@ SONG_X = (MARGIN + 0.5, MARGIN + 6.5)  # song down / up switches from the left e
 # ---- back panel (cm, from the left edge and up from the base top) ----
 JACK_Y = 4.0          # all jacks on one line, mid-height of the 8 cm back
 JACKS = [             # (label, x, hole description); right-hand bay, outer rib face at WIDTH - RIB_T_OUTER
-    ("DC 5.5x2.1", 45.8, "8 mm"),
+    ("DC 5.5x2.1", 45.8, "11-12 mm, threaded jack with nut"),
     ("USB-C", 41.3, "10 x 4 cutout, M3 screws 18 mm apart"),
-    ("MIDI OUT DIN", 36.3, "16 mm, M3 screws 22 mm apart"),
+    ("MIDI OUT DIN", 36.3, "16 mm, two flange screws 22 mm apart"),
 ]
 BOARD = dict(cx=8.4, cy=4.0, w=5.0, h=4.0, hole_dx=4.4, hole_dy=3.4)  # inside the back, left bay, M3 standoffs
 RIB_WIRE_HOLE = dict(d=2.0, from_back=3.0, up=3.5)  # bored through each inner rib for the wiring
@@ -212,7 +212,7 @@ def profile_svg():
     sheet = " ".join(P(x, y) for x, y in [
         (-T, 0), (-T, H + ny * T), (DEPTH + nx * T, FRONT_H + ny * T), (DEPTH, FRONT_H), (0, H), (0, 0)])
     rail_top = FRONT_H + ny * T
-    rail = '<polygon class="wood" points="' + " ".join(P(x, y) for x, y in [(rib_len, 0), (rib_len, h_rib_front), (DEPTH, FRONT_H), (DEPTH, 0)]) + '"/>'  # on the base, under the panel
+    rail = '<polygon class="wood" points="' + " ".join(P(x, y) for x, y in [(rib_len, 0), (rib_len, FRONT_H), (DEPTH, FRONT_H), (DEPTH, 0)]) + '"/>'  # on the base, under the panel; flat top (laser cut)
     screws = ""
     for up in (ANCHOR_FRONT, ANCHOR_BACK):
         d = SLOPE - up
@@ -407,7 +407,7 @@ details summary:focus-visible {{ outline: 2px solid var(--accent); }}
 <tr><td>Chassis (aluminium, one bend)</td><td>sloped face {WIDTH:g} x {depth:.1f}, back {WIDTH:g} x {BACK_H:g}; flat pattern {WIDTH:g} x {BACK_H + depth:.1f}, bent {BEND_DEG:.0f}&#176;</td></tr>
 <tr><td>Outer ribs (wood, 2, laminated)</td><td>{DEPTH - RAIL_T:g} long, {BACK_H:g} at the back, stopping behind the rail; {RIB_T_OUTER:g} thick; top back corner chamfered for the bend radius</td></tr>
 <tr><td>Inner ribs (wood, 2)</td><td>same profile, {RIB_T_INNER:g} thick (one 1/2" ply layer if laser cut), placed between switches and clear of the display module</td></tr>
-<tr><td>Front rail (wood, decorative, 1/4")</td><td>{WIDTH:g} long, {RAIL_T:g} thick, on the base under the panel's front edge, top bevelled to the slope, {FRONT_H:g} high at the front</td></tr>
+<tr><td>Front rail (1/4" Baltic birch, laser cut, decorative)</td><td>{WIDTH:g} long, {RAIL_T:g} thick, {FRONT_H:g} high, on edge on the base under the panel's front edge, flat top</td></tr>
 <tr><td>Base (1/2" Baltic birch, sealed)</td><td>{WIDTH:g} x {DEPTH:g} cm, ribs glued and screwed from below, rail glued</td></tr>
 <tr><td>Slope</td><td>{slope_len:.1f} cm at {ang:.1f} degrees</td></tr>
 <tr><td>Switch arc</td><td>radius {L["R"]:.0f} cm, neighbours {L["chord"]:.1f} cm apart</td></tr>
@@ -435,7 +435,7 @@ details summary:focus-visible {{ outline: 2px solid var(--accent); }}
 <div class="eyebrow">Back</div>
 <h2>Back panel, {WIDTH:g} x {BACK_H:g} cm, seen from behind</h2>
 {back}
-<p>All three jacks sit on one line {JACK_Y:g} cm above the base, in the wide bay between ribs 3 and 4, which is the player's right. Power is nearest the end so the wall-wart cable hangs clear, and the MIDI jack, with the biggest nut, has the most room. The USB-C jack is a panel-mount extension lead to the Sunton board's own port in the middle bay. The display module hangs behind the middle bay, so nothing goes through the back there. The circuit board sits inside the back of the left bay on M3 standoffs, {BOARD["w"]:g} x {BOARD["h"]:g} cm with holes {BOARD["hole_dx"]:g} x {BOARD["hole_dy"]:g} apart. Each inner rib gets a {RIB_WIRE_HOLE["d"]:g} cm hole bored {RIB_WIRE_HOLE["from_back"]:g} cm from its back face and {RIB_WIRE_HOLE["up"]:g} cm up, for the wiring between bays.</p>
+<p>All three jacks sit on one line {JACK_Y:g} cm above the base, in the wide bay between ribs 3 and 4, which is the player's right. Power is nearest the end so the wall-wart cable hangs clear, and the MIDI jack, with the biggest flange, has the most room. The USB-C jack is a panel-mount extension lead to the Sunton board's own port in the middle bay. The display module hangs behind the middle bay, so nothing goes through the back there. The circuit board sits inside the back of the left bay on M3 standoffs, {BOARD["w"]:g} x {BOARD["h"]:g} cm with holes {BOARD["hole_dx"]:g} x {BOARD["hole_dy"]:g} apart. Each inner rib gets a {RIB_WIRE_HOLE["d"]:g} cm hole bored {RIB_WIRE_HOLE["from_back"]:g} cm from its back face and {RIB_WIRE_HOLE["up"]:g} cm up, for the wiring between bays.</p>
 <div class="wrap"><table>
 <tr><th>Jack</th><th>From the left edge (player's view)</th><th>From the right edge</th><th>Up from the base</th><th>Hole</th></tr>
 {jack_rows}
@@ -447,11 +447,11 @@ details summary:focus-visible {{ outline: 2px solid var(--accent); }}
 <tr><th>Item</th><th>Value</th></tr>
 <tr><td>Switch to side edge / to front edge</td><td>{MARGIN:g} cm / {FRONT_OFF:g} cm</td></tr>
 <tr><td>Switch 8 up from the front</td><td>{UP8:g} cm</td></tr>
-<tr><td>LED</td><td>one 5 mm addressable RGB LED (WS2812 type) {LED_UP:g} cm above each switch centre; all on one data line, colour set by the firmware (blue, green, red for the page switch)</td></tr>
+<tr><td>LED</td><td>one 5 mm addressable RGB LED (WS2812 type) in an aluminium panel bezel with a nut, {LED_UP:g} cm above each switch centre; all on one data line, colour set by the firmware (blue, green, red for the page switch)</td></tr>
 <tr><td>Song switches</td><td>side by side at {SONG_X[0]:g} and {SONG_X[1]:g} cm from the left, level with the window centre</td></tr>
 <tr><td>Hold-down</td><td>four flat-head knurled thumb screws (M4) into brass threaded inserts in the sloped top of the two outer ribs; the chassis, with every electrical part on it, lifts out without tools</td></tr>
 <tr><td>Metal</td><td>one aluminium sheet, bare, sanded matte, bent once between the back and the sloped face; no seam for a spill to enter. The ribs carry the load, so 1.5 to 2 mm is enough. The back carries the power, USB and MIDI jacks and the circuit board</td></tr>
-<tr><td>Grounding</td><td>the sheet is signal ground, bonded at one point: a crimped ring terminal with an internal-tooth star washer under the MIDI jack nut</td></tr>
+<tr><td>Grounding</td><td>the sheet is signal ground, bonded at one point: a crimped ring terminal with an internal-tooth star washer under one of the MIDI jack's flange screws</td></tr>
 <tr><td>History</td><td>a closed one-piece wrap, a four-bend hood, and a flat panel with a separate back angle were each dropped on 2026-11-15/16: the first two for bending limits at cut-and-bend shops, the last for the seam between the two parts</td></tr>
 </table></div>
 </section>

@@ -1,12 +1,14 @@
-"""Write the cut files for the enclosure: chassis flat pattern, rib profile, base.
+"""Write the cut files for the enclosure: chassis flat pattern, rib profile, base, front rail.
 
 Run with plain Python 3 from anywhere; writes dxf/*.dxf and dxf/preview.html next
 to this file. Every position comes from gen_layouts.py so the DXFs cannot drift
 from the drawing. DXF is R12 ASCII in millimetres: LINE and CIRCLE entities only,
 which every cut-and-bend shop's uploader reads.
 
-Layers: CUT (through cuts), BEND (bend line, not a cut), PLACEHOLDER (circuit
-board standoff holes, to confirm once the board is designed).
+Layers: CUT (through cuts), BEND (bend line, not a cut). The circuit board's
+standoff holes are added to the chassis file once the board is designed; the
+chassis is not cut before then. Every hole size below is confirmed against the
+actual part, measured, before the chassis is ordered.
 """
 import contextlib
 import io
@@ -23,18 +25,18 @@ MM = 10.0  # the drawing is in cm
 
 # ---- hole sizes (mm) ----
 FOOTSWITCH_HOLE = 12.5   # 12 mm bushing footswitch
-LED_HOLE = 5.2           # 5 mm LED, press fit (6.4 if using a plastic LED holder)
+LED_HOLE = 8.2           # 5 mm LED in an aluminium panel bezel, 8 mm thread (measure the bezel)
 THUMB_SCREW_HOLE = 4.5   # M4 clearance
 DIN_HOLE = 16.0          # 5-pin DIN panel jack body
-DIN_SCREW_HOLE = 3.2     # its two mounting screws, 22 mm apart (check the jack's datasheet)
-DC_JACK_HOLE = 8.0       # 5.5 x 2.1 mm panel-mount barrel jack (some need 11 mm)
+DIN_SCREW_HOLE = 3.2     # its two flange screws, 22 mm apart (measure the jack)
+DC_JACK_HOLE = 11.0      # 5.5 x 2.1 mm threaded barrel jack with nut (measure: 11 to 12 mm)
 USB_SCREW_HOLE = 3.2     # panel-mount USB-C pass-through: two screws 18 mm apart plus a cutout
 USB_CUTOUT = (10.0, 4.0)
-BOARD_HOLE = 3.2         # M3 standoffs for the circuit board, 50 x 40 pattern
 FEET_HOLE = 4.5          # rubber feet, M4
 BASE_SEAL = "sealed on all faces and edges"
 RIB_SCREW_HOLE = 4.5     # screws up through the base into the ribs
 RIB_CHAMFER = 3.0        # top back corner of the rib, clears the inside bend radius
+RAIL_H = 20.0            # front rail height; flat top (a laser cannot bevel), hidden under the panel
 
 
 class Dxf:
@@ -57,7 +59,7 @@ class Dxf:
     def write(self, path):
         layers = "".join(
             f"0\nLAYER\n2\n{name}\n70\n0\n62\n{color}\n6\nCONTINUOUS\n"
-            for name, color in (("CUT", 7), ("BEND", 1), ("PLACEHOLDER", 3)))
+            for name, color in (("CUT", 7), ("BEND", 1)))
         with open(path, "w") as f:
             f.write("0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n")
             f.write(f"0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n{layers}0\nENDTAB\n0\nENDSEC\n")
@@ -107,11 +109,7 @@ def chassis():
             d.circle(x + 9, yb, USB_SCREW_HOLE)
         else:
             d.circle(x, yb, DC_JACK_HOLE)
-    # Circuit board standoffs inside the back, left bay: placeholder until the board is designed
-    bd = G.BOARD
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            d.circle((bd["cx"] + sx * bd["hole_dx"] / 2) * MM, (bd["cy"] + sy * bd["hole_dy"] / 2) * MM, BOARD_HOLE, "PLACEHOLDER")
+    # Circuit board standoffs (left bay) are added here once the board is designed.
     return d
 
 
@@ -138,6 +136,12 @@ def base():
     return d
 
 
+def rail():
+    d = Dxf()
+    d.rect(0, 0, W, RAIL_H)
+    return d
+
+
 def svg_of(d, w, h, title):
     out = []
     for e in d.ents:
@@ -161,15 +165,17 @@ rb, rib_len, h_front = rib()
 rb.write(os.path.join(out_dir, "rib.dxf"))
 bs = base()
 bs.write(os.path.join(out_dir, "base.dxf"))
+rl = rail()
+rl.write(os.path.join(out_dir, "rail.dxf"))
 
 html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Busster Junior Cut Files</title>
 <style>
-:root {{ --bg: #eef0f2; --paper: #fbfbfa; --ink: #1d242c; --muted: #5b6672; --cut: #1d242c; --bend: #b4543a; --ph: #2e9b5a; }}
-@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg: #14181d; --paper: #1d2329; --ink: #e4e8ec; --muted: #9aa6b2; --cut: #e4e8ec; --bend: #e0896f; --ph: #4fc47e; color-scheme: dark }} }}
-:root[data-theme="dark"] {{ --bg: #14181d; --paper: #1d2329; --ink: #e4e8ec; --muted: #9aa6b2; --cut: #e4e8ec; --bend: #e0896f; --ph: #4fc47e; color-scheme: dark }}
+:root {{ --bg: #eef0f2; --paper: #fbfbfa; --ink: #1d242c; --muted: #5b6672; --cut: #1d242c; --bend: #b4543a; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg: #14181d; --paper: #1d2329; --ink: #e4e8ec; --muted: #9aa6b2; --cut: #e4e8ec; --bend: #e0896f; color-scheme: dark }} }}
+:root[data-theme="dark"] {{ --bg: #14181d; --paper: #1d2329; --ink: #e4e8ec; --muted: #9aa6b2; --cut: #e4e8ec; --bend: #e0896f; color-scheme: dark }}
 body {{ background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; padding: 24px 16px 48px; }}
 main {{ max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; }}
 h1 {{ font-size: 1.5rem; margin: 0; }} p {{ max-width: 72ch; margin: 0; color: var(--muted); }}
@@ -177,18 +183,19 @@ figure {{ margin: 0; background: var(--paper); border-radius: 6px; padding: 16px
 figcaption {{ font-size: .9rem; color: var(--muted); margin-bottom: 8px; }}
 svg {{ width: 100%; height: auto; display: block; }}
 line, circle {{ fill: none; stroke-width: 1.2; vector-effect: non-scaling-stroke; }}
-.CUT {{ stroke: var(--cut); }} .BEND {{ stroke: var(--bend); stroke-dasharray: 8 6; }} .PLACEHOLDER {{ stroke: var(--ph); stroke-dasharray: 3 3; }}
+.CUT {{ stroke: var(--cut); }} .BEND {{ stroke: var(--bend); stroke-dasharray: 8 6; }}
 .legend span {{ margin-right: 18px; }} .legend i {{ display: inline-block; width: 22px; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }}
 </style>
 <main>
 <div><h1>Busster Junior Cut Files</h1>
-<p>What the three DXF files contain, rendered from the files themselves. Millimetres. Black is a through cut, the dashed orange line is the bend (not a cut), green dashed holes are placeholders for the circuit board standoffs, to be confirmed once the board is designed.</p>
-<p class="legend"><span><i style="border-color: var(--cut)"></i>CUT</span><span><i style="border-color: var(--bend); border-top-style: dashed"></i>BEND</span><span><i style="border-color: var(--ph); border-top-style: dashed"></i>PLACEHOLDER</span></p></div>
+<p>What the four DXF files contain, rendered from the files themselves. Millimetres. Black is a through cut, the dashed orange line is the bend (not a cut). The circuit board's standoff holes are added to the chassis file once the board is designed, and the chassis is not cut before then. Hole sizes are confirmed against the measured parts before ordering.</p>
+<p class="legend"><span><i style="border-color: var(--cut)"></i>CUT</span><span><i style="border-color: var(--bend); border-top-style: dashed"></i>BEND</span></p></div>
 {svg_of(ch, W, FLAT_H, f"chassis.dxf: flat pattern {W:.0f} x {FLAT_H:.1f} mm, 1.5 or 2 mm 5052 aluminium, one bend of {G.BEND_DEG:.1f} degrees along the dashed line (back below it, sloped face above it, bent so the back goes down). Quantity 1.")}
 {svg_of(rb, rib_len, BACK, f"rib.dxf: {rib_len:.0f} x {BACK:.0f} mm wedge, {h_front:.1f} mm high at the front, 3 mm chamfer at the top back corner. 1/2 inch Baltic birch, quantity 8: three glued up for each outer rib, one for each inner rib.")}
 {svg_of(bs, W, G.DEPTH * MM, f"base.dxf: {W:.0f} x {G.DEPTH * MM:.0f} mm, 1/2 inch Baltic birch, quantity 1, {BASE_SEAL}. Four feet holes in the corners and three screw holes on each rib centre line.")}
+{svg_of(rl, W, RAIL_H, f"rail.dxf: {W:.0f} x {RAIL_H:.0f} mm strip, 1/4 inch Baltic birch, quantity 1. Stands on edge on the base under the front edge; flat top.")}
 </main>
 """
 with open(os.path.join(out_dir, "preview.html"), "w") as f:
     f.write(html)
-print(f"chassis {W:.0f} x {FLAT_H:.1f} mm, {len(ch.ents)} entities; rib {rib_len:.0f} x {BACK:.0f} ({h_front:.1f} front), {len(rb.ents)}; base {len(bs.ents)}")
+print(f"chassis {W:.0f} x {FLAT_H:.1f} mm, {len(ch.ents)} entities; rib {rib_len:.0f} x {BACK:.0f} ({h_front:.1f} front), {len(rb.ents)}; base {len(bs.ents)}; rail {W:.0f} x {RAIL_H:.0f}")
