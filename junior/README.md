@@ -13,6 +13,8 @@ only plays it back.
 junior/
 ├── devices/     one directory per supported effects processor
 ├── docs/        the profiles file format, the enclosure spec and cut file
+├── firmware/    the floor unit's CircuitPython program
+├── hardware/    the floor unit's circuit board (KiCad)
 ├── midi/        MIDI transport shared by all devices
 ├── simulator/   the floor-unit simulator
 └── tests/       tests
@@ -44,12 +46,14 @@ switch 8 pages through them seven at a time instead (red LED).
 `profiles.jsonl` lives on the microSD card, so uploading a new configuration is
 exporting it onto the card in the laptop and putting the card back; USB is only
 for updating the firmware. The firmware reads that file and sends the MIDI bytes
-it contains; it knows nothing about any particular effects processor.
+it contains; it knows nothing about any particular effects processor. It is in
+[firmware/](firmware/) and has been tested on a breadboard.
 
 The metal top and everything mounted on it are specified in
 [docs/enclosure.md](docs/enclosure.md), and its cut file is
 [cut-top-sheet.dxf](docs/enclosure/dxf/cut-top-sheet.dxf). One circuit
-board holds all the electronics except the display. It hangs under the top, so
+board ([hardware/main-board/](hardware/main-board/)) holds all the electronics
+except the display. It hangs under the top, so
 the top lifts off with everything on it.
 
 The shared `midi/`, `simulator/` and `tests/` directories are placeholders

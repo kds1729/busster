@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "BussterJr")(type "KiCad")(uri "${KIPRJMOD}/BussterJr.pretty")(options "")(descr "Busster Junior project footprints"))
+)

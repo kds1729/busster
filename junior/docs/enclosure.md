@@ -121,7 +121,8 @@ One two-layer board, 49.63 x 4.0, holds everything except the display module.
 It hangs under the top on eight M3 x 10 mm standoffs, from (3.125, 6.0) to
 (52.755, 10.0), between the patch switches and the display. Every part is
 through-hole, for hand soldering. The LEDs solder straight into it and every
-wire from the switches, jacks and display lands on it.
+wire from the switches, jacks and display lands on it. The KiCad files and parts
+list are in [../hardware/main-board/](../hardware/main-board/).
 
 - **Switches:** an MCP23017 port expander on I2C, running on 3.3 V from the
   display board. Each switch closes to ground.

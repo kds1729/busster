@@ -63,6 +63,10 @@ wheels/
 *.bck
 *.kicad_pro-bak
 fp-info-cache
+*.kicad_prl
+*.dsn
+*.ses
+freerouting-*.jar
 # But keep the main project files
 !*.kicad_pro
 !*.kicad_sch
