@@ -11,7 +11,7 @@ the top sits on is left to the builder: what it is made of, how it is put
 together and how it is made to fit. See [Fitting a body](#fitting-a-body) for
 the few things the top fixes.
 
-![Exploded view of the metal top and everything mounted on it](images/exploded.svg)
+![Exploded view of the floor unit](images/exploded.svg)
 
 All sizes are in centimetres unless marked mm. Positions are hole centres,
 seen from above: x from the left edge, y from the front edge.
