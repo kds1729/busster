@@ -85,12 +85,17 @@ assigned switch, green the active one, and switch 8 is red when it is a page
 switch. The song switches have no LEDs; the display shows the song.
 
 **Display.** The screen is centred left to right. The module hangs from four
-M3 x 8 mm standoffs, with a 12.0 x 8.0 sheet of clear acrylic, 1.5 to 2 mm
-thick, between its glass and the panel. The standoffs take M3 x 5 mm screws:
-two 6 mm screws would meet inside an 8 mm standoff.
+M3 x 8 mm standoffs, with a 12.0 x 8.0 clear window sheet between its glass
+and the panel. The sheet is 1 to 2 mm thick: 1.6 mm (1/16 in) polycarbonate
+will not crack underfoot, and acrylic or PET also fit. A small square of thin
+double-sided tape at each corner, outside the window, holds it to the panel
+while the display goes on; use office tape about 0.1 mm thick, not foam tape.
+The standoffs take M3 x 5 mm screws: two 6 mm screws would meet inside an 8 mm
+standoff.
 
-**Spills.** The bend leaves no seam at the back edge. The acrylic covers the
-window and O-rings go under the footswitch bushings.
+**Spills.** The bend leaves no seam at the back edge. The window sheet covers
+the window, and each footswitch has a nitrile O-ring, 16 x 2 mm (12 mm inside),
+over its thread between the switch and the panel.
 
 ## Back wall
 
@@ -158,6 +163,18 @@ the front one at x 21.08, whose hole is plated and tied to ground. An
 internal-tooth star washer there bites through the oxide that aluminium grows
 within minutes of sanding. The metal DC jack is also at ground, because the
 supply is centre positive.
+
+## Fasteners
+
+All screws are M3 hex socket button heads, so one 2 mm key fits everything.
+
+| Where | Screws | With |
+|---|---|---|
+| Display | 8 x 5 mm | 4 standoffs, 8 mm, female-female |
+| Main board | 16 x 6 mm | 8 standoffs, 10 mm, female-female; 1 internal-tooth star washer at the ground point |
+| MIDI OUT socket | 2 x 8 mm | 2 nuts |
+| USB-C extension | 2 x 6 mm, if its own don't take the same key | its threaded ears |
+| Top and back wall to the body | 17 x 10 mm | whatever the body provides, such as threaded inserts; the screw reaches about 8.4 mm past the sheet |
 
 ## Cost
 
