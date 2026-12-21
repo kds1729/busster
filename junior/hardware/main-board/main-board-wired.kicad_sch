@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Busster Junior main board (wired)")
-		(rev "draft 1")
+		(rev "1")
 		(comment 1 "Drawn by gen_sch_wired.py; same circuit as main-board.kicad_sch")
 	)
 	(lib_symbols

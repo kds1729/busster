@@ -8,6 +8,10 @@ The design passes KiCad's design-rule check. It has not been built yet.
 
 To have boards made, upload `main-board-jlcpcb.zip` (Gerbers and drill files).
 
+![Board layout, both sides](layout.png)
+
+![Schematic](schematic.png)
+
 ## Parts
 
 The LEDs go on the side facing the panel; every other part goes on the
@@ -70,6 +74,7 @@ far end of the cable.
 | `main-board.kicad_pcb` | Parts placed, no traces |
 | `BussterJr.pretty`, `BussterJr.kicad_sym` | Footprint and symbol for the PL9823 |
 | `main-board-jlcpcb.zip` | Files for the board maker |
+| `schematic.png`, `layout.png` | Pictures of the two for this page |
 
 ## Rebuilding
 

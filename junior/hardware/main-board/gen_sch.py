@@ -125,7 +125,7 @@ for i, (net, (x, y)) in enumerate(FLAGS):
 
 sch = ["kicad_sch", ["version", 20231120], ["generator", Q("eeschema")], ["generator_version", Q("8.0")],
        ["uuid", Q(root)], ["paper", Q("A3")],
-       ["title_block", ["title", Q("Busster Junior main board")], ["rev", Q("draft 1")],
+       ["title_block", ["title", Q("Busster Junior main board")], ["rev", Q("1")],
         ["comment", 1, Q("Generated from main-board.kicad_pcb by gen_sch.py; labels carry the nets")]],
        ["lib_symbols"] + list(libsyms.values())] + items + \
       [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]]]

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Busster Junior main board")
-		(rev "draft 1")
+		(rev "1")
 		(comment 1 "Generated from main-board.kicad_pcb by gen_sch.py; labels carry the nets")
 	)
 	(lib_symbols

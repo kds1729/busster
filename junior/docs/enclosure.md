@@ -11,6 +11,8 @@ the top sits on is left to the builder: what it is made of, how it is put
 together and how it is made to fit. See [Fitting a body](#fitting-a-body) for
 the few things the top fixes.
 
+![Exploded view of the metal top and everything mounted on it](images/exploded.svg)
+
 All sizes are in centimetres unless marked mm. Positions are hole centres,
 seen from above: x from the left edge, y from the front edge.
 
@@ -20,6 +22,8 @@ in millimetres. The other files there, and
 scripts, belong to the earlier sloped design (see [History](#history)).
 
 ## Top sheet
+
+![Every hole in the top panel and back wall, with sizes and positions](images/top-panel.svg)
 
 5052 H32 aluminium, 1.6 mm (0.063") thick. The top is 55.88 x 22.86 and the
 back wall is 4.75 high on the outside; the flat pattern is 55.88 x 27.37.

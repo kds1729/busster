@@ -304,7 +304,7 @@ for pt, n in points.items():
 
 sch = ["kicad_sch", ["version", 20231120], ["generator", Q("eeschema")], ["generator_version", Q("8.0")],
        ["uuid", Q(root)], ["paper", Q("A3")],
-       ["title_block", ["title", Q("Busster Junior main board (wired)")], ["rev", Q("draft 1")],
+       ["title_block", ["title", Q("Busster Junior main board (wired)")], ["rev", Q("1")],
         ["comment", 1, Q("Drawn by gen_sch_wired.py; same circuit as main-board.kicad_sch")]],
        ["lib_symbols"] + list(libsyms.values())] + items + [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]]]
 open(OUT, "w").write(dump(sch) + "\n")

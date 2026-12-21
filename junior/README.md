@@ -34,6 +34,8 @@ configures songs, reads patch names from the unit, refreshes them on demand,
 and exports `profiles.jsonl`. It also has a simulator page that stands in for
 the hardware.
 
+![The metal top and everything mounted on it, exploded](docs/images/exploded.svg)
+
 **Floor unit: designed, not built.** It is a flat box, 22 x 9 inches. One
 aluminium sheet with a single bend forms the top and the back wall; the body it
 sits on is left to the builder. It has ten footswitches (eight patches in a straight
