@@ -1,63 +1,50 @@
 # Floor-unit enclosure
 
-The floor unit is a flat box, 55.88 x 22.86 cm (22 x 9 in) and 6.0 cm high.
-The top and the back wall are one aluminium sheet with a single 90 degree
-bend. It carries everything electrical: the ten footswitches, their LEDs, the
-display, the jacks and the circuit board. The rest of the box is Baltic birch.
-Take out the screws and the top lifts off with all the electronics on it;
-nothing has to be unplugged, because the wooden part holds no wiring.
+The floor unit is a flat box, 55.88 x 22.86 cm (22 x 9 in). The top and the
+back wall are one aluminium sheet with a single 90 degree bend. It carries
+everything electrical: the ten footswitches, their LEDs, the display, the
+jacks and the circuit board. Take out the screws and the top lifts off with
+all the electronics on it; nothing has to be unplugged.
+
+This document covers the metal top and what is mounted on it. The body that
+the top sits on is left to the builder: what it is made of, how it is put
+together and how it is made to fit. See [Fitting a body](#fitting-a-body) for
+the few things the top fixes.
 
 All sizes are in centimetres unless marked mm. Positions are hole centres,
 seen from above: x from the left edge, y from the front edge.
 
-The cut files are in [enclosure/dxf/](enclosure/dxf/), in millimetres:
-`cut-top-sheet.dxf`, `cut-base.dxf`, `cut-front-rib.dxf`, `cut-side-wall.dxf`
-and `cut-block.dxf`. The other files there, and
+The cut file is [enclosure/dxf/cut-top-sheet.dxf](enclosure/dxf/cut-top-sheet.dxf),
+in millimetres. The other files there, and
 [enclosure/enclosure.html](enclosure/enclosure.html) with its two generator
 scripts, belong to the earlier sloped design (see [History](#history)).
 
-## Parts
+## Top sheet
 
-| Part | Material | Size | Quantity |
-|---|---|---|---|
-| Top sheet | 5052 H32 aluminium, 1.6 mm (0.063") | 55.88 x 22.86, back wall 4.75 high; flat pattern 55.88 x 27.37 | 1 |
-| Base | 12 mm (1/2") Baltic birch, sealed | 55.88 x 22.86 | 1 |
-| Front rib | 12 mm Baltic birch | 55.88 x 4.64 | 2, glued together |
-| Side wall | 12 mm Baltic birch | 20.3 x 4.64 | 4, glued in pairs |
-| Block | 12 mm Baltic birch | 5.2 x 4.64 | 12, glued in pairs |
+5052 H32 aluminium, 1.6 mm (0.063") thick. The top is 55.88 x 22.86 and the
+back wall is 4.75 high on the outside; the flat pattern is 55.88 x 27.37.
 
-**Top sheet.** Laser cut flat with every hole in it, then bent once, with the
+Laser cut flat with every hole in it, then bent once, with the
 back wall folding down. Nothing in the metal is drilled by hand. The bend
 position in the cut file allows for SendCutSend's bend deduction for this
 material and thickness (0.096"); another shop's figure will differ. The
 surface is bare aluminium sanded matte, with no paint or anodising, so it
 conducts and scuffs can be rubbed out.
 
-**Wood.** The front rib is the front edge of the box and supports the top
-close to the patch switches. The side walls close the ends. There are no inner
-ribs, because they would block the wiring; six blocks support the top and hold
-screws instead. All the wood fits on one 24 x 24 in sheet. The ribs, side
-walls and blocks must all be the same height, because the top rests on them.
-The top back corner of the side walls, and of the blocks at the back wall, is
-cut off 3 mm at 45 degrees to clear the inside of the bend.
+## Fitting a body
 
-**Height.** Base 1.2, wood 4.64, sheet 0.16: 6.0 in all. The back wall stops
-0.5 mm short of the base, so it never holds the top up.
-
-**Screws.** All are hex socket button heads, so one 2 mm key fits everything.
-Thirteen M3 x 10 mm screws hold the top down and four hold the back wall, all
-into M3 threaded inserts in the birch, so the top can come off often without
-wearing the wood.
+The top sheet has 17 holes, 3.2 mm across for M3 screws, to hold it to the
+body: 13 in the top and 4 in the back wall.
 
 | Screws | x | y |
 |---|---|---|
-| Front rib (5) | 1.2, 14.21, 27.94, 41.67, 54.68 | 1.2 |
-| Side walls (4) | 1.2, 54.68 | 11.5, 21.6 |
-| Support blocks (4) | 4.63, 10.03, 45.85, 51.25 | 14.2 |
+| Along the front edge (5) | 1.2, 14.21, 27.94, 41.67, 54.68 | 1.2 |
+| Along the sides (4) | 1.2, 54.68 | 11.5, 21.6 |
+| Beside the song switches (4) | 4.63, 10.03, 45.85, 51.25 | 14.2 |
 | Back wall (4) | 1.2, 19.3, 36.6, 54.68 | 2.4 below the top |
 
-The outer two back-wall screws go into the ends of the side walls, the inner
-two into blocks that stand against the wall.
+The body has to stay clear of the parts under the top. Their positions are in
+the sections below.
 
 ## Top panel
 
@@ -74,9 +61,7 @@ two into blocks that stand against the wall.
 **Footswitches.** Soft-touch momentary switches with a 12 mm thread. The patch
 switches are in one straight row, lying left to right; the song switches lie
 front to back beside the display, out of stomping range. At least 5 mm is kept
-between the switch bodies and everything else for lugs and wires, except at
-the outer ends of switches 1 and 8, which have no lugs and clear the side
-walls by 4.9 mm.
+between the switch bodies and the other parts for lugs and wires.
 
 **LEDs.** One 5 mm addressable RGB LED (PL9823-F5) behind each patch switch,
 in a metal M8 threaded bezel that protects it from boots. Blue marks an
@@ -160,7 +145,7 @@ supply is centre positive.
 ## Cost
 
 The top sheet, cut, bent and deburred, was $78.04 for one from SendCutSend in
-December 2026, with free shipping. The wood is simple enough to cut at home.
+December 2026, with free shipping.
 
 ## History
 
@@ -171,12 +156,7 @@ Earlier designs that were dropped:
   limits.
 - **A flat control panel with a separate back angle:** the seam between them
   would let liquid in, and the two parts needed a bonding wire.
-- **A sloped one-bend chassis on plywood wedge ribs,** 52 cm wide with the
+- **A sloped one-bend chassis on wedge ribs,** 52 cm wide with the
   switches on an arc. The design was restarted as this flat box.
 - **Copper instead of aluminium:** $451.55 against $72.95 for the sloped
   chassis.
-
-## Open items
-
-1. The feet.
-2. The sealer and oil for the wood.

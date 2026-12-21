@@ -12,7 +12,7 @@ only plays it back.
 ```
 junior/
 ├── devices/     one directory per supported effects processor
-├── docs/        the profiles file format, the enclosure spec and cut files
+├── docs/        the profiles file format, the enclosure spec and cut file
 ├── midi/        MIDI transport shared by all devices
 ├── simulator/   the floor-unit simulator
 └── tests/       tests
@@ -32,9 +32,9 @@ configures songs, reads patch names from the unit, refreshes them on demand,
 and exports `profiles.jsonl`. It also has a simulator page that stands in for
 the hardware.
 
-**Floor unit: designed, not built.** It is a flat box, 22 x 9 inches and 6 cm
-high. One aluminium sheet with a single bend forms the top and the back wall,
-on a Baltic birch body. It has ten footswitches (eight patches in a straight
+**Floor unit: designed, not built.** It is a flat box, 22 x 9 inches. One
+aluminium sheet with a single bend forms the top and the back wall; the body it
+sits on is left to the builder. It has ten footswitches (eight patches in a straight
 row plus song up/down), one RGB LED in a metal bezel per patch switch, a
 5 inch 800x480 colour display on an ESP32-S3 board (Sunton ESP32-8048S050C)
 running CircuitPython, and power, USB and 5-pin MIDI OUT jacks and a microSD
@@ -46,8 +46,9 @@ exporting it onto the card in the laptop and putting the card back; USB is only
 for updating the firmware. The firmware reads that file and sends the MIDI bytes
 it contains; it knows nothing about any particular effects processor.
 
-The enclosure is fully specified in [docs/enclosure.md](docs/enclosure.md), and
-its cut files are in [docs/enclosure/dxf/](docs/enclosure/dxf/). One circuit
+The metal top and everything mounted on it are specified in
+[docs/enclosure.md](docs/enclosure.md), and its cut file is
+[cut-top-sheet.dxf](docs/enclosure/dxf/cut-top-sheet.dxf). One circuit
 board holds all the electronics except the display. It hangs under the top, so
 the top lifts off with everything on it.
 

@@ -133,9 +133,8 @@ A smaller, working sibling project lives in [junior/](junior/). Instead of
 switching pedals, it switches patches on a multi-effects processor: dial up a
 song on a floor unit and eight footswitches are loaded with the patches that
 song needs. The laptop side (a Django app for the BOSS GT-1000) is complete and
-the floor unit, an ESP32-S3 display board in a flat box with an aluminium top on
-a wooden body, is designed. See
-[junior/README.md](junior/README.md).
+the floor unit, an ESP32-S3 display board in a flat box with an aluminium top,
+is designed. See [junior/README.md](junior/README.md).
 
 ---
 
