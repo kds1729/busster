@@ -9,7 +9,7 @@ all the electronics on it; nothing has to be unplugged.
 This document covers the metal top and what is mounted on it. The body that
 the top sits on is left to the builder: what it is made of, how it is put
 together and how it is made to fit. See [Fitting a body](#fitting-a-body) for
-the few things the top fixes.
+the sizes it has to fit.
 
 ![Exploded view of the floor unit](images/exploded.svg)
 
@@ -47,8 +47,20 @@ body: 13 in the top and 4 in the back wall.
 | Beside the song switches (4) | 4.63, 10.03, 45.85, 51.25 | 14.2 |
 | Back wall (4) | 1.2, 19.3, 36.6, 54.68 | 2.4 below the top |
 
-The body has to stay clear of the parts under the top. Their positions are in
-the sections below.
+The body also has to fit these sizes:
+
+- **Footprint:** 55.88 wide and 22.86 front to back, the size of the top. The
+  body's walls end 22.7 from the front edge, against the inside of the back
+  wall, with 3 mm cut off their top back corner to clear the bend.
+- **Inside height:** at least 4.6 from the floor to the underside of the top,
+  if the floor runs under the back wall. The wall hangs 4.59 below the
+  underside, so a lower body would leave the top standing on it.
+- **Walls:** the outer 3.25 along the front and 2.885 along each side have no
+  parts in them. Leave about 0.5 of that for wires.
+- **Supports:** the screws beside the song switches, and the middle two in the
+  back wall, are away from the edges and need something to screw into.
+
+![Sizes for designing a body, with every part under the top](images/fit.svg)
 
 ## Top panel
 
